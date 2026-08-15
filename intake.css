@@ -5,7 +5,7 @@
    ────────────────────────────────────────────── */
 
 :root{
-  --brand:#188aec; --brand-dark:#1274c9; --brand-light:#4da6f0; --brand-bg:#eef6fe; --navy:#1b2f80;
+  --brand:#1634e4; --brand-dark:#1129b2; --brand-light:#4da6f0; --brand-bg:#eef6fe; --navy:#1b2f80;
   --give:#059669; --give-dark:#047857; --give-tint:#ecfdf5;
   --amber:#d97706; --amber-tint:#fffbeb;
 
@@ -34,14 +34,8 @@ a{text-decoration:none}
 .text-balance{text-wrap:balance}
 
 /* ── Top bar ── */
-.topbar{position:sticky; top:0; z-index:1000; background:rgba(251,250,248,.88); backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--border-light)}
-.brand-lockup{display:flex; align-items:center; gap:11px}
-.brand-logo{height:28px; width:auto; display:block; flex-shrink:0}
 .wordmark{font-size:20px; font-weight:700; letter-spacing:-.02em; line-height:1}
 .wordmark b{color:var(--brand)} .wordmark em{color:var(--navy); font-style:normal}
-.vertical-tag{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--secondary); border-left:1px solid var(--border); margin-left:11px; padding-left:11px; line-height:1}
-.back-link{font-weight:600; font-size:14px; color:var(--secondary); display:inline-flex; align-items:center; gap:7px}
-.back-link:hover{color:var(--accent)}
 
 /* ── Buttons ── */
 .btn{font-weight:600; border-radius:50px; padding:13px 26px; font-size:15.5px; transition:.18s; border:1.5px solid transparent; white-space:nowrap}
@@ -154,8 +148,6 @@ textarea.form-control{min-height:108px; resize:vertical; line-height:1.55}
 .success p{color:var(--secondary); max-width:440px; margin:0 auto 8px}
 
 /* ── Footer ── */
-.foot{padding:30px 0; border-top:1px solid var(--border-light); background:#fff; text-align:center}
-.foot p{font-size:13px; color:var(--muted); margin:0}
 
 @media(max-width:600px){
   .form-section{padding:24px 20px}

@@ -18,7 +18,7 @@
 <style>
 :root{
   /* SupportNow brand tokens (from supportnow-2.0/styleguide.html) */
-  --brand:#188aec; --brand-dark:#1274c9; --brand-light:#4da6f0;
+  --brand:#1634e4; --brand-dark:#1129b2; --brand-light:#4da6f0;
   --brand-bg:#eef6fe; --navy:#1b2f80;
   --give:#059669; --give-dark:#047857; --give-tint:#ecfdf5;
   --amber:#d97706; --amber-tint:#fffbeb;
@@ -54,28 +54,13 @@ a{text-decoration:none}
 .text-balance{text-wrap:balance}
 
 /* Nav */
-.nav-wrap{
-  position:sticky; top:0; z-index:1000; background:rgba(251,250,248,.85);
-  backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--border-light);
-}
-.brand-lockup{display:flex; align-items:center; gap:11px}
-.brand-logo{height:28px; width:auto; display:block; flex-shrink:0}
-.footer .brand-logo{height:26px}
 .wordmark{font-size:21px; font-weight:700; letter-spacing:-.02em; line-height:1}
 .wordmark b{color:var(--brand); font-weight:700}
 .wordmark em{color:var(--navy); font-style:normal}
-.vertical-tag{
-  font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-  color:var(--secondary); border-left:1px solid var(--border); margin-left:9px;
-  padding-left:9px; line-height:1;
-}
-.nav-link-x{color:var(--body); font-weight:600; font-size:14px; padding:7px 9px; border-radius:8px; white-space:nowrap}
-.nav-link-x:hover{color:var(--brand); background:var(--brand-bg)}
 
 /* Buttons */
 .btn{font-weight:600; border-radius:50px; padding:13px 26px; font-size:15.5px; transition:.18s; border:1.5px solid transparent; white-space:nowrap}
 .btn-lg-x{padding:16px 32px; font-size:16.5px}
-.btn-sm-x{padding:8px 16px; font-size:13.5px}
 .btn-brand{background:var(--brand); color:#fff}
 .btn-brand:hover{background:var(--brand-dark); color:#fff; transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(24,138,236,.6)}
 .btn-give{background:var(--give); color:#fff}
@@ -221,42 +206,88 @@ section{scroll-margin-top:80px}
   radial-gradient(900px 460px at 90% 100%, var(--warm-2) 0%, transparent 60%), var(--bg);}
 
 /* Footer */
-.footer{background:#fff; border-top:1px solid var(--border-light); padding:40px 0 32px}
-.footer a{color:var(--secondary); font-size:14px}
-.footer a:hover{color:var(--brand)}
-.footer .small-print{font-size:13px; color:var(--muted)}
 
 /* misc */
 .lift:hover{transform:translateY(-2px)}
-.hr-soft{border:none; border-top:1px solid var(--border-light); margin:0}
 </style>
+<link href="supportnow-shell.css" rel="stylesheet">
 </head>
 <body>
 
-<!-- NAV -->
-<div class="nav-wrap">
-  <nav class="container container-narrow d-flex align-items-center justify-content-between py-3">
-    <a href="#top" class="brand-lockup">
-      <img src="logo.svg" alt="SupportNow" class="brand-logo">
-      <span class="vertical-tag d-none d-sm-inline">Family<br>Advocacy</span>
-    </a>
-    <div class="d-none d-xl-flex align-items-center gap-1">
-      <a href="#how" class="nav-link-x">How it works</a>
-      <a href="#areas" class="nav-link-x">Areas of support</a>
-      <a href="#advocates" class="nav-link-x">For advocates</a>
-      <a href="#about" class="nav-link-x">About</a>
+<!-- ══ SupportNow platform nav. The switcher fills from platform-apps.js. ══ -->
+<header class="pf-nav">
+  <div class="container">
+    <nav class="pf-pill">
+
+      <div class="pf-brand">
+        <button class="pf-switch" type="button" data-bs-toggle="dropdown" data-bs-display="static"
+                aria-expanded="false" aria-label="Switch platform">
+          <img src="logo-mark.svg" alt="SupportNow" class="pf-mark">
+          <i class="fa-solid fa-chevron-down pf-caret"></i>
+        </button>
+
+        <div class="dropdown-menu pf-mega is-v2">
+          <div class="pf-mega-grid">
+            <a href="https://www.supportnow.org" class="pf-mega-platform">
+              <img src="logo.svg" alt="SupportNow" class="pf-platform-mark">
+              <span class="pf-plus">Platform</span>
+              <span class="cap">See how every piece works together</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <div class="pf-mega-main">
+              <section class="v2-sec"><div class="v2-features"></div></section>
+              <section class="v2-sec"><div class="v2-apps"></div></section>
+            </div>
+          </div>
+        </div>
+
+        <a href="#top" class="pf-app">Family Advocacy</a>
+      </div>
+
+      <div class="pf-links">
+        <a href="#how" class="pf-link">How it works</a>
+        <a href="#areas" class="pf-link">Areas of support</a>
+        <a href="#advocates" class="pf-link">For advocates</a>
+        <a href="#about" class="pf-link">About</a>
+        <a href="advocate-intake.html" class="pf-ghost">Signup as Advocate</a>
+        <a href="family-intake.html" class="pf-cta">Find an Advocate <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <button class="pf-burger" type="button" data-bs-toggle="offcanvas" data-bs-target="#pfMenu"
+              aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </nav>
+  </div>
+</header>
+
+<div class="offcanvas offcanvas-end pf-oc" tabindex="-1" id="pfMenu">
+  <div class="offcanvas-header">
+    <div class="d-flex align-items-center gap-3">
+      <img src="logo-mark.svg" alt="SupportNow" style="height:26px">
+      <span class="pf-oc-app">Family Advocacy</span>
     </div>
-    <div class="d-flex align-items-center gap-2">
-      <a href="advocate-intake.html" class="btn btn-give-outline btn-sm-x d-none d-md-inline">Signup as Advocate</a>
-      <a href="family-intake.html" class="btn btn-brand btn-sm-x">Find an Advocate</a>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a href="#how" class="pf-oc-link d-block">How it works</a>
+    <a href="#areas" class="pf-oc-link d-block">Areas of support</a>
+    <a href="#advocates" class="pf-oc-link d-block">For advocates</a>
+    <a href="#about" class="pf-oc-link d-block">About</a>
+    <a href="advocate-intake.html" class="pf-oc-link d-block">Signup as Advocate</a>
+    <a href="family-intake.html" class="pf-cta">Find an Advocate <i class="fa-solid fa-arrow-right"></i></a>
+    <div class="pf-oc-more">
+      <h6>Switch platform</h6>
+      <div class="pf-oc-apps"></div>
     </div>
-  </nav>
+  </div>
 </div>
 
 <a id="top"></a>
 
 <!-- HERO -->
-<header class="hero">
+<header class="hero pf-nav-clear">
   <div class="container container-narrow">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
@@ -583,44 +614,74 @@ section{scroll-margin-top:80px}
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container container-narrow">
-    <div class="row g-4 align-items-start">
-      <div class="col-md-5">
-        <a href="#top" class="brand-lockup mb-3">
-          <img src="logo.svg" alt="SupportNow" class="brand-logo">
-        </a>
-        <p class="small-print mb-0" style="max-width:340px">
-          Family Advocacy is part of SupportNow, the Official Family Support Platform.
+<!-- ══ SupportNow platform footer ══ -->
+<footer class="pf-foot">
+  <div class="container">
+    <div class="pf-foot-inner">
+
+      <div class="pf-foot-id">
+        <div class="pf-applogo">
+          <span class="pf-applogo-name">Family Advocacy</span>
+          <span class="pf-applogo-by">by <img src="logo.svg" alt="SupportNow"></span>
+        </div>
+        <p class="pf-foot-appdesc">
+          Advocates who have been exactly where you are, matched to the support you need most.
         </p>
-      </div>
-      <div class="col-6 col-md-3">
-        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary)">For families</h4>
-        <div class="d-flex flex-column gap-2 mt-2">
-          <a href="family-intake.html">Find an Advocate</a>
-          <a href="#how">How it works</a>
-          <a href="#areas">Areas of support</a>
+        <div class="pf-foot-switch-wrap">
+          <button class="pf-youre-on" type="button" data-bs-toggle="dropdown"
+                  data-bs-display="static" aria-expanded="false">
+            You're on <b>Advocacy</b>
+            <i class="fa-solid fa-chevron-up"></i>
+          </button>
+          <div class="dropdown-menu pf-mega pf-mega-up is-v2">
+            <div class="pf-mega-grid">
+              <a href="https://www.supportnow.org" class="pf-mega-platform">
+                <img src="logo.svg" alt="SupportNow" class="pf-platform-mark">
+                <span class="pf-plus">Platform</span>
+                <span class="cap">See how every piece works together</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <div class="pf-mega-main">
+                <section class="v2-sec"><div class="v2-features"></div></section>
+                <section class="v2-sec"><div class="v2-apps"></div></section>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-6 col-md-4">
-        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary)">For advocates</h4>
-        <div class="d-flex flex-column gap-2 mt-2">
-          <a href="advocate-intake.html">Signup as Advocate</a>
-          <a href="#about">About</a>
+
+      <div class="pf-foot-act">
+        <h4>Find your advocate</h4>
+        <p>Tell us what you are navigating and we will match you with someone who has been there.</p>
+        <a href="family-intake.html" class="pf-cta">Find an Advocate <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pf-foot-share">
+        <h4>Know a family who needs this?</h4>
+        <p>Send them straight to it. One link, nothing to sign up for.</p>
+        <div class="pf-share-field">
+          <input type="text" id="pfShareUrl" readonly aria-label="Share link"
+                 value="https://www.supportnow.org/advocacy">
+          <button type="button" id="pfShareCopy">Copy</button>
         </div>
       </div>
+
     </div>
-    <hr class="hr-soft my-4">
-    <div class="d-flex flex-wrap justify-content-between gap-2">
-      <span class="small-print">© 2026 SupportNow, the Official Family Support Platform. All rights reserved.</span>
-      <div class="d-flex gap-3">
-        <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@supportnow.org">Contact</a>
-      </div>
+  </div>
+
+  <div class="pf-foot-bar">
+    <div class="container pf-foot-bar-inner">
+      <span>&copy; 2026 SupportNow, the Official Family Support Platform. All rights reserved.</span>
+      <nav class="pf-foot-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@supportnow.org">Contact</a>
+      </nav>
     </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="platform-apps.js"></script>
 </body>
 </html>
